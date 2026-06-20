@@ -1,0 +1,55 @@
+[project]
+name = "aurora-research-engine"
+version = "0.1.0"
+description = "Full-control, fully-observable agentic research engine (LangGraph + multi-model + deep token observability)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # web / async
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "sse-starlette>=2.1.3",
+    "httpx>=0.27.2",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.2",
+    "python-dotenv>=1.0.1",
+    # LangChain / LangGraph
+    "langchain>=0.3.7",
+    "langchain-core>=0.3.15",
+    "langchain-community>=0.3.5",
+    "langchain-ollama>=0.2.0",
+    "langchain-groq>=0.2.0",
+    "langgraph>=0.2.45",
+    # observability
+    "langfuse>=2.53.0",
+    "aiosqlite>=0.20.0",
+    # security / blindford exposure harness
+    "cryptography>=43.0.0",
+    # tools
+    "arxiv>=2.1.3",
+    "ddgs>=6.0.0",
+    "tiktoken>=0.8.0",
+    # logging
+    "structlog>=24.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.7.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
